@@ -26,8 +26,10 @@ export default function LoginPage() {
         return;
       }
 
-      // Redirect to dashboard on success
-      window.location.href = "/dashboard";
+      const redirectTo =
+        new URLSearchParams(window.location.search).get("redirect") ||
+        "/dashboard";
+      window.location.href = redirectTo;
     } catch (err) {
       setError(err.message);
     } finally {
@@ -150,6 +152,24 @@ export default function LoginPage() {
             {loading ? "Signing in…" : "Sign In"}
           </button>
         </form>
+
+        <p className="text-muted" style={{ marginTop: 18, fontSize: ".88rem" }}>
+          <a href="/forgot-password" style={{ fontWeight: 600 }}>
+            Forgot password?
+          </a>
+        </p>
+
+        <p className="text-muted" style={{ marginTop: 18, fontSize: ".88rem" }}>
+          New here?{" "}
+          <a href="/signup" style={{ fontWeight: 600 }}>
+            Create an account
+          </a>
+        </p>
+        <p className="text-muted" style={{ marginTop: 10, fontSize: ".78rem" }}>
+          Didn't get your confirmation email?{" "}
+          <a href="/login" onClick={(e) => e.preventDefault()}>Sign up again</a> or check
+          your spam folder.
+        </p>
       </div>
     </div>
   );

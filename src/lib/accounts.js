@@ -26,6 +26,7 @@ export async function getOrCreateAccount(userId, userEmail) {
       user_id: userId,
       email: userEmail,
       name: userEmail.split("@")[0], // Extract name from email
+      status: "active",
     })
     .select("id")
     .single();

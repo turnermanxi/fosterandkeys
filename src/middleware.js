@@ -3,18 +3,24 @@ import { NextResponse } from "next/server";
 
 /**
  * Middleware protects:
- *   /dashboard  — admin UI
- *   /api/leads  — lead data
- *   /api/properties — property data
- *   /api/email-templates — email templates
- *   /api/reports — property email reports
- *   /api/cron   — cron triggers
+ *   /dashboard          — admin UI
+ *   /onboarding         — first-login setup wizard
+ *   /api/leads          — lead data
+ *   /api/properties     — property data
+ *   /api/email-templates— email templates
+ *   /api/reports        — property email reports
+ *   /api/cron           — cron triggers
  *
  * Public routes (no auth needed):
- *   /              — landing
- *   /login         — login page
- *   /results/[token] — client-facing results
- *   /api/webhook/* — external webhooks (WPForms etc.)
+ *   /                   — landing
+ *   /login, /signup     — auth pages
+ *   /forgot-password     — password reset request
+ *   /reset-password      — new password entry
+ *   /in/[slug]          — hosted lead-intake form
+ *   /results/[token]    — client-facing results
+ *   /tour-confirmation/[token]
+ *   /api/webhook/*      — external webhooks (WPForms, Google Forms)
+ *   /api/lead-forms/[slug]/submit — hosted form submission
  */
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
@@ -23,9 +29,14 @@ export async function middleware(request) {
   if (
     pathname === "/" ||
     pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname === "/forgot-password" ||
+    pathname === "/reset-password" ||
+    pathname.startsWith("/in/") ||
     pathname.startsWith("/results") ||
     pathname.startsWith("/tour-confirmation") ||
     /^\/api\/leads\/[^/]+\/(preferences|update-application-status)$/.test(pathname) ||
+    /^\/api\/lead-forms\/[^/]+\/submit$/.test(pathname) ||
     pathname.startsWith("/api/webhook") ||
     pathname.startsWith("/api/tour-confirmation") ||
     pathname.startsWith("/_next") ||
@@ -83,8 +94,11 @@ export async function middleware(request) {
 export const config = {
   matcher: [
     "/dashboard/:path*",
+    "/onboarding/:path*",
     "/api/leads/:path*",
     "/api/properties/:path*",
+    "/api/email-templates/:path*",
+    "/api/reports/:path*",
     "/api/cron/:path*",
   ],
 };

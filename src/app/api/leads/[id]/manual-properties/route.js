@@ -48,7 +48,8 @@ export async function GET(request, { params }) {
       const { data: propsData } = await supabase
         .from("properties")
         .select("*")
-        .in("id", propertyIds);
+        .in("id", propertyIds)
+        .eq("account_id", authCheck.account.id);
       properties = propsData || [];
     }
 

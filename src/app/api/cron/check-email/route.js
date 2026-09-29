@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { getCurrentAccountId } from "@/lib/accounts";
 import { fetchUnreadEmails } from "@/lib/gmail";
 import { parseEmailToLead } from "@/lib/openai";
 import { processNewLead, fetchAccountUnits } from "@/lib/lead-processing";
@@ -54,8 +55,37 @@ export async function POST(request) {
       // no body, that's fine
     }
 
-    const accountId =
+    // --- Resolve the account this request is allowed to act on ---
+    // External callers with a valid webhook secret are trusted to pass any
+    // account ID (cron/admin flows). Dashboard calls send no secret and must
+    // act ONLY on the caller's own account — never another tenant's.
+    const isExternal = !!(
+      (secret || cronSecret) &&
+      process.env.WEBHOOK_SECRET &&
+      (secret === process.env.WEBHOOK_SECRET ||
+        cronSecret === process.env.WEBHOOK_SECRET)
+    );
+
+    let requestedAccountId =
       opts.accountId || url.searchParams.get("accountId") || null;
+
+    if (!isExternal) {
+      let callerAccountId = null;
+      try {
+        callerAccountId = await getCurrentAccountId();
+      } catch (authErr) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
+      if (requestedAccountId && requestedAccountId !== callerAccountId) {
+        return NextResponse.json(
+          { error: "Forbidden: You can only poll your own account's inbox" },
+          { status: 403 }
+        );
+      }
+      requestedAccountId = callerAccountId;
+    }
+
+    const accountId = requestedAccountId;
 
     const supabase = getSupabaseAdmin();
 

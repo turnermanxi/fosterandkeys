@@ -46,7 +46,7 @@ export async function getUserAccount() {
     const supabase = getSupabaseAdmin();
     const { data: account, error } = await supabase
       .from("accounts")
-      .select("id, user_id, email, name")
+      .select("id, user_id, email, name, status, role, slug, onboarding, branding")
       .eq("user_id", user.id)
       .single();
 

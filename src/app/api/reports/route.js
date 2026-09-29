@@ -146,11 +146,12 @@ export async function POST(request) {
       );
     }
 
-    // Fetch lead
+    // Fetch lead (must belong to the caller's account)
     const { data: lead } = await supabase
       .from("leads")
       .select("*")
       .eq("id", lead_id)
+      .eq("account_id", accountId)
       .single();
 
     if (!lead) {

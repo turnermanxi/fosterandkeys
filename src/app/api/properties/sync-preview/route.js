@@ -289,6 +289,7 @@ export async function PATCH(req) {
     const table = isApartment ? "apartments" : "properties";
     await supabase.from("property_sync_logs").insert({
       property_id: propertyId,
+      account_id: account.id,
       sync_type: "manual_single",
       status: "completed",
       changes_made: changeset.length,

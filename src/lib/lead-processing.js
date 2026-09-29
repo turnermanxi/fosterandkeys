@@ -1,6 +1,7 @@
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { scoreLeadAgainstAll, validateUnitMatch, effectiveMetros } from "@/lib/scoring";
 import { generateMatchSummary, NO_MATCH_SUMMARY_TEXT } from "@/lib/openai";
+import { sendIntakeAutoReply } from "@/lib/mailer";
 
 const TOP_MATCH_LIMIT = 7;
 const SUMMARY_MATCH_LIMIT = 5;
@@ -16,8 +17,17 @@ const SUMMARY_MATCH_LIMIT = 5;
 export async function fetchAccountUnits(accountId) {
   const supabase = getSupabaseAdmin();
 
+  // Multi-tenant guard: never score against another tenant's (or the global)
+  // inventory. Without an account there is nothing to fetch.
+  if (!accountId) {
+    console.warn(
+      "fetchAccountUnits called without accountId — returning empty inventory"
+    );
+    return { apartments: [], units: [], apartmentMap: {} };
+  }
+
   let aptQuery = supabase.from("apartments").select("*");
-  if (accountId) aptQuery = aptQuery.eq("account_id", accountId);
+  aptQuery = aptQuery.eq("account_id", accountId);
   const { data: apartments, error: aptErr } = await aptQuery;
   if (aptErr) throw aptErr;
 
@@ -151,6 +161,20 @@ export async function processNewLead(leadInput, opts = {}) {
     .select()
     .single();
   if (leadErr) throw leadErr;
+
+  // Speed-to-lead: instantly acknowledge form/webhook submissions so the
+  // client knows they're being handled. Email-import callers pass
+  // autoReply:false (the client already emailed us).
+  if (opts.autoReply && newLead.email) {
+    try {
+      await sendIntakeAutoReply({
+        to: newLead.email,
+        clientName: newLead.full_name || undefined,
+      });
+    } catch (autoReplyErr) {
+      console.error("Intake auto-reply failed (non-fatal):", autoReplyErr);
+    }
+  }
 
   let unitsData = units;
   let apartmentMapData = apartmentMap;

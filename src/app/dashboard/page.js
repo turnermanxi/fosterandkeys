@@ -4,6 +4,8 @@ import { useState, useEffect, useMemo } from "react";
 import LeadTable from "@/components/LeadTable";
 import LeadDetail from "@/components/LeadDetail";
 import PropertiesTab from "@/components/Properties/PropertiesTab";
+import PipelineStats from "@/components/PipelineStats";
+import { pipelineStats } from "@/lib/pipelineStats";
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState("leads");
@@ -13,6 +15,30 @@ export default function DashboardPage() {
   const [checking, setChecking] = useState(false);
   const [checkResult, setCheckResult] = useState(null);
   const [leadSearch, setLeadSearch] = useState("");
+  const [accountId, setAccountId] = useState(null);
+  const [intakeForm, setIntakeForm] = useState(null);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (res.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+        const data = await res.json();
+        if (!res.ok) return;
+        if (!data.account?.onboarding_done) {
+          window.location.href = "/onboarding";
+          return;
+        }
+        setAccountId(data.account.id);
+        setIntakeForm(data.form);
+      } catch {
+        // non-fatal — dashboard still loads
+      }
+    })();
+  }, []);
 
   useEffect(() => {
     if (activeTab === "leads") {
@@ -42,6 +68,20 @@ export default function DashboardPage() {
     window.location.href = "/login";
   }
 
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    alert("Copied to clipboard!");
+  }
+
   async function handleCheckEmail() {
     setChecking(true);
     setCheckResult(null);
@@ -49,10 +89,15 @@ export default function DashboardPage() {
       const res = await fetch("/api/cron/check-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accountId }),
       });
       const data = await res.json();
       if (data.error) {
-        setCheckResult({ type: "error", message: data.error });
+        const friendly =
+          data.error === "No Gmail config for this account"
+            ? "No Gmail inbox connected yet. Add a gmail_configs row for your account (or use your form link / webhook) to pull inbound emails."
+            : data.error;
+        setCheckResult({ type: "error", message: friendly });
       } else {
         setCheckResult({ type: "success", message: data.message });
         fetchLeads();
@@ -90,6 +135,8 @@ export default function DashboardPage() {
       alert("Failed to send: " + err.message);
     }
   }
+
+  const leadStats = useMemo(() => pipelineStats(leads), [leads]);
 
   const filteredLeads = useMemo(() => {
     const q = leadSearch.trim().toLowerCase();
@@ -208,6 +255,10 @@ export default function DashboardPage() {
             </div>
           )}
 
+          {leads.length > 0 && (
+            <PipelineStats leads={leads} onLeadClick={setSelectedLead} />
+          )}
+
           <div className="card" style={{ padding: 0, overflow: "hidden" }}>
             {loading ? (
               <div style={{ padding: 32 }}>
@@ -220,8 +271,59 @@ export default function DashboardPage() {
                 ))}
               </div>
             ) : leads.length === 0 ? (
-              <div style={{ padding: 48, textAlign: "center" }} className="text-muted">
-                No leads yet. Click "Check Gmail" to pull new leads, or submit one via the WPForm webhook.
+              <div style={{ padding: 40, textAlign: "left" }}>
+                <h2 style={{ fontSize: "1.05rem", marginBottom: 6 }}>
+                  No leads yet — send clients your form link
+                </h2>
+                <p className="text-muted" style={{ marginBottom: 18, fontSize: ".92rem" }}>
+                  Every submission shows up here as a scored lead. You can also test the
+                  webhook below.
+                </p>
+                {intakeForm ? (
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10, marginBottom: 8 }}>
+                    <div
+                      style={{
+                        display: "flex", gap: 10, alignItems: "center",
+                        padding: "10px 14px", borderRadius: "var(--radius)",
+                        border: "1px solid var(--border-strong)", background: "var(--surface-2)",
+                        fontSize: ".88rem",
+                      }}
+                    >
+                      <span style={{ fontFamily: "monospace", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {intakeForm.hosted_url}
+                      </span>
+                      <button className="btn btn-primary btn-sm" onClick={() => copyText(intakeForm.hosted_url)}>
+                        Copy link
+                      </button>
+                    </div>
+                    {intakeForm.webhook_url && (
+                      <div
+                        style={{
+                          display: "flex", gap: 10, alignItems: "center",
+                          padding: "10px 14px", borderRadius: "var(--radius)",
+                          border: "1px solid var(--border)", background: "var(--surface-2)",
+                          fontSize: ".88rem",
+                        }}
+                      >
+                        <span style={{ fontFamily: "monospace", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {intakeForm.webhook_url}
+                        </span>
+                        <button className="btn btn-sm" onClick={() => copyText(intakeForm.webhook_url)}>
+                          Copy webhook
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-muted" style={{ fontSize: ".88rem" }}>
+                    Set up your intake link from{" "}
+                    <a href="/onboarding">the setup wizard</a>.
+                  </p>
+                )}
+                <p className="text-muted" style={{ fontSize: ".8rem", marginTop: 14 }}>
+                  Tip: click <strong>📬 Check Gmail</strong> to pull inbound leads once your
+                  mailbox is connected.
+                </p>
               </div>
             ) : (
               <>
@@ -279,7 +381,11 @@ export default function DashboardPage() {
                     No leads match your search.
                   </div>
                 ) : (
-                  <LeadTable leads={filteredLeads} onSelect={setSelectedLead} />
+                  <LeadTable
+                leads={filteredLeads}
+                onSelect={setSelectedLead}
+                staleLeadIds={[...leadStats.staleLeadIds]}
+              />
                 )}
               </>
             )}

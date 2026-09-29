@@ -79,6 +79,17 @@ export async function POST(request) {
       ? body.desired_locations.map((s) => String(s).trim()).filter(Boolean)
       : [];
 
+    const resolvedAccountId = account?.id || process.env.DEFAULT_ACCOUNT_ID || null;
+    if (!resolvedAccountId) {
+      return NextResponse.json(
+        {
+          error:
+            "No account found. Send an x-account-slug (or x-account-id) header, or set DEFAULT_ACCOUNT_ID.",
+        },
+        { status: 400 }
+      );
+    }
+
     const lead = {
       full_name:        body.full_name        ?? body.name      ?? "",
       email:            body.email             ?? "",
@@ -94,7 +105,7 @@ export async function POST(request) {
       notes:            body.notes             ?? body.additional_notes ?? "",
       results_token:    uuidv4(),
       current_status:   "created",
-      account_id:       account?.id || process.env.DEFAULT_ACCOUNT_ID || null,
+      account_id:       resolvedAccountId,
       timeline: [
         {
           stage: "created",
@@ -107,6 +118,7 @@ export async function POST(request) {
 
     const result = await processNewLead(lead, {
       accountId: lead.account_id,
+      autoReply: true,
     });
 
     const notifyTo = process.env.LEAD_NOTIFICATION_EMAIL;

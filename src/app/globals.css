@@ -333,6 +333,8 @@ a:hover {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
   padding: 8px 18px;
   background: var(--button-secondary-bg);

@@ -17,8 +17,55 @@ function getTransport() {
 }
 
 /**
- * Send the results email to a client.
+ * Send a simple transactional email via the app's Gmail SMTP.
+ * Used for auth emails (password reset, verification resend) so delivery is
+ * fast and branded instead of relying on Supabase's slower email provider.
+ */
+export async function sendAuthEmail({ to, subject, text, html }) {
+  const transport = getTransport();
+  await transport.sendMail({
+    from: `"Foster & Keys" <${process.env.GMAIL_USER}>`,
+    to,
+    subject,
+    text,
+    html,
+  });
+}
+
+/**
+ * Send an instant "we got your request" acknowledgement to a new lead.
+ * Speed-to-lead best practice: the client knows they're being handled within
+ * seconds of submitting a form/webhook, before a human reaches out.
  *
+ * @param {object} opts
+ * @param {string} opts.to          – lead's email
+ * @param {string} [opts.clientName] – lead's full name (for the greeting)
+ * @param {string} [opts.agentName]  – who signs the email
+ */
+export async function sendIntakeAutoReply({
+  to,
+  clientName,
+  agentName = "Lorenzo Foster",
+}) {
+  const transport = getTransport();
+  const firstName = clientName?.split?.(" ")[0] || "there";
+
+  await transport.sendMail({
+    from: `"Foster & Keys" <${process.env.GMAIL_USER}>`,
+    to,
+    subject: "We got your request!",
+    text: `Hi ${firstName},\n\nWe received your request and we're already matching you to available properties and units. Expect a personal reply from ${agentName} shortly.\n\nThanks,\n${agentName}\nFoster & Keys`,
+    html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#1e1e1e;">
+  <h2 style="color:#1a3c5e;">We got your request, ${firstName}!</h2>
+  <p>Thanks for reaching out. We've received your criteria and we're already matching you to available properties and units.</p>
+  <p>Expect a personal reply from <strong>${agentName}</strong> shortly with property options that fit what you're looking for.</p>
+  <p style="font-size:13px;color:#666;">Questions before then? Just reply to this email.</p>
+</div>`,
+  });
+}
+
+/**
+ * Send the results email to a client.
  * @param {object}  opts
  * @param {string}  opts.to          – recipient email
  * @param {string}  opts.clientName  – client's first name (for greeting)

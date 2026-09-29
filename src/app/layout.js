@@ -1,10 +1,23 @@
 import "./globals.css";
-import ThemeToggle from "@/components/ThemeToggle";
+import { Fraunces, Inter } from "next/font/google";
+import AppHeader from "@/components/AppHeader";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata = {
-  title: "Foster & Keys — Property Matching",
+  title: "Foster & Keys — Lead intelligence for property managers",
   description:
-    "Real estate lead scoring and property matching dashboard for Foster & Keys.",
+    "Every lead, scored, matched and followed up — automatically. Send clients one link; Foster & Keys handles first reply, property matching, tours and applications.",
 };
 
 export default function RootLayout({ children }) {
@@ -25,17 +38,8 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
-        <header className="app-header">
-          <a href="/" className="app-header__brand">
-            <span className="app-header__mark">F&amp;K</span>
-            <span>
-              <h1>Foster &amp; Keys</h1>
-              <small>Lead intelligence</small>
-            </span>
-          </a>
-          <ThemeToggle />
-        </header>
+      <body className={`${fraunces.variable} ${inter.variable}`}>
+        <AppHeader />
         {children}
       </body>
     </html>

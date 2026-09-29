@@ -1,5 +1,7 @@
 "use client";
 
+import { useMemo } from "react";
+
 function scoreBadge(score) {
   if (score == null) return <span className="text-muted">—</span>;
   let cls = "low";
@@ -30,7 +32,8 @@ function statusBadge(status) {
   );
 }
 
-export default function LeadTable({ leads, onSelect }) {
+export default function LeadTable({ leads, onSelect, staleLeadIds }) {
+  const staleSet = useMemo(() => new Set(staleLeadIds || []), [staleLeadIds]);
   return (
     <table className="data-table">
       <thead>
@@ -51,7 +54,17 @@ export default function LeadTable({ leads, onSelect }) {
             onClick={() => onSelect(lead)}
             style={{ cursor: "pointer" }}
           >
-            <td style={{ fontWeight: 600 }}>{lead.full_name}</td>
+            <td style={{ fontWeight: 600 }}>
+              {staleSet.has(lead.id) && (
+                <span
+                  title="Hasn't been touched in 6+ hours"
+                  style={{ marginRight: 6, cursor: "help" }}
+                >
+                  ⏰
+                </span>
+              )}
+              {lead.full_name}
+            </td>
             <td>{lead.email}</td>
             <td>
               {lead.budget_min != null || lead.budget_max != null
