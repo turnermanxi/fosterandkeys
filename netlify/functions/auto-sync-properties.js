@@ -1,68 +1,36 @@
-// Netlify scheduled function for automatic property syncing
-// Runs daily at 2 AM UTC
+/**
+ * Netlify Function: Property Sync (safety re-run)
+ *
+ * Scheduled via netlify.toml under [functions."auto-sync-properties"].
+ * Runs one hour after the primary sync as a safety pass.
+ *
+ * The cron runner is due-based (it filters accounts whose `next_sync_at`
+ * has passed and advances it after a successful run), so if the 02:00 pass
+ * already completed, this run is a cheap no-op. If the 02:00 pass failed
+ * partway through, this retries the accounts still due.
+ */
 
-const handler = async (event) => {
+import { runPropertySyncCronJob } from '../../src/lib/propertySyncCron.js';
+
+export default async () => {
   try {
-    console.log("Starting automatic property sync at", new Date().toISOString());
+    const result = await runPropertySyncCronJob();
 
-    // Get all accounts from your app
-    // Note: You'll need to import your Supabase client or use environment variables
-    const response = await fetch(process.env.NEXT_PUBLIC_APP_URL + "/api/accounts");
-    const accounts = await response.json();
-
-    if (!accounts || accounts.length === 0) {
-      return {
-        statusCode: 200,
-        body: JSON.stringify({ message: "No accounts to sync" }),
-      };
-    }
-
-    const results = [];
-
-    // Sync each account
-    for (const account of accounts) {
-      try {
-        const syncRes = await fetch(
-          process.env.NEXT_PUBLIC_APP_URL +
-            `/api/properties/auto-sync?accountId=${account.id}`,
-          {
-            headers: process.env.WEBHOOK_SECRET
-              ? { "x-webhook-secret": process.env.WEBHOOK_SECRET }
-              : {},
-          }
-        );
-        const syncData = await syncRes.json();
-
-        results.push({
-          accountId: account.id,
-          ...syncData,
-        });
-
-        console.log(`Synced account ${account.id}:`, syncData);
-      } catch (err) {
-        console.error(`Error syncing account ${account.id}:`, err);
-        results.push({
-          accountId: account.id,
-          error: err.message,
-        });
-      }
-    }
-
-    return {
-      statusCode: 200,
-      body: JSON.stringify({
-        message: "Auto-sync completed",
-        results,
-        timestamp: new Date().toISOString(),
-      }),
-    };
+    return Response.json(result, {
+      status: result.success ? 200 : 500,
+    });
   } catch (error) {
-    console.error("Auto-sync error:", error);
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: error.message }),
-    };
+    console.error('Error in auto-sync cron function:', error);
+
+    return Response.json(
+      {
+        success: false,
+        error: error.message,
+        timestamp: new Date().toISOString(),
+      },
+      {
+        status: 500,
+      }
+    );
   }
 };
-
-export { handler };

@@ -35,16 +35,21 @@ scoring, and property sync will silently misbehave:
 > often `http://localhost:3000`, which would make hosted form links
 > (`/in/<slug>`) and email buttons point at localhost. Double-check it after deploy.
 
-## 3. Scheduled jobs (currently configured in `netlify.toml`)
+## 3. Scheduled jobs (configured in `netlify.toml`)
 
 | Function | Schedule (UTC) | What it does |
 |---|---|---|
-| `netlify/functions/sync-properties` | every day 02:00 | Scrapes property listing URLs → updates units |
-| `netlify/functions/auto-sync-properties` | every day 03:00 | Runs auto-sync after the explicit sync |
+| `sync-properties` | every day 02:00 | Scrapes property listing URLs → updates units |
+| `auto-sync-properties` | every day 03:00 | Safety re-run; due-based, so a no-op if 02:00 succeeded |
 
-Verify in Netlify → Functions that both scheduled functions are listed with their
-cron strings. If they aren't, confirm `[[scheduled_functions]]` entries in
-`netlify.toml` are present (they are) and that a non-main branch isn't shadowing them.
+Netlify's schedule syntax is `[functions."<name>"]` (not `[[scheduled_functions]]`).
+Verify in Netlify → Functions that both appear with a **Scheduled** badge and a
+next-run time; scheduled jobs only fire on published (production) deploys.
+
+> **30-second cap:** Netlify scheduled functions are killed at 30s. Property sync
+> makes one OpenAI call per property, so keep batches small. If a book of business
+> outgrows that, move sync to an external cron (UptimeRobot) hitting an
+> authenticated endpoint, the same way Gmail polling works in §5.
 
 > **Gmail inbox polling is NOT a Netlify scheduled function** (it's a Next.js API
 > route, which can't be scheduled directly). See §5.

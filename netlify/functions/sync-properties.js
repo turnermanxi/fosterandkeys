@@ -1,13 +1,8 @@
 /**
  * Netlify Function: Property Sync Cron Job
  * 
- * Scheduled via netlify.toml with @scheduled trigger
- * Runs automatically on a schedule to sync properties
- * 
- * In netlify.toml:
- * functions:
- *   - path: netlify/functions/sync-properties
- *     schedule: "0 2 * * *"  # Daily at 2 AM UTC
+ * Scheduled via netlify.toml under [functions."sync-properties"].
+ * Runs automatically on a schedule to sync properties.
  */
 
 import { runPropertySyncCronJob } from '../../src/lib/propertySyncCron.js';
@@ -33,8 +28,4 @@ export default async (req, context) => {
       }
     );
   }
-};
-
-export const config = {
-  schedule: '0 2 * * *', // Run daily at 2 AM UTC
 };
