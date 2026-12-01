@@ -24,7 +24,7 @@ const METHODS = [
 ];
 
 function buildAppsScript({ webhookUrl, secret }) {
-  return `// Foster & Keys — Google Form → Lead intake
+  return `// Realate — Google Form → Lead intake
 // 1. Create your form in Google Forms. Add questions matching the field names
 //    in the mapping below (name, email, phone, location, budget, move date...).
 // 2. In the form, click ⋮ → Script editor.

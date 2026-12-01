@@ -14,9 +14,9 @@ export default function AppHeader() {
   return (
     <header className="app-header">
       <a href="/" className="app-header__brand">
-        <span className="app-header__mark">F&amp;K</span>
+        <span className="app-header__mark">R</span>
         <span>
-          <h1>Foster &amp; Keys</h1>
+          <h1>Realate</h1>
           <small>Lead intelligence</small>
         </span>
       </a>

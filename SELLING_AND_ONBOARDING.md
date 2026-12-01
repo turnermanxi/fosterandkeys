@@ -9,14 +9,14 @@ until there's enough demand to justify Stripe.
 
 ## 1. Who to sell to first
 
-- **Internal Foster & Keys agents** (you know them, they trust you, and their
+- **Internal agents** (you know them, they trust you, and their
   real listings exercise the product daily — this is your free lab).
 - **External DFW owner-operators / independent property managers** (2–50 doors)
   who currently juggle Zillow lead alerts, a shared inbox, and spreadsheets —
   that's exactly the pain this product removes.
 
 Target the pain: *"How fast do you respond to a new renter right now?"* Most
-say 1–3 days. Foster & Keys replies in seconds and books tours in one tap.
+say 1–3 days. Realate replies in seconds and books tours in one tap.
 
 ## 2. Pricing (manual invoicing — no in-app billing yet)
 
@@ -39,7 +39,7 @@ not before — the demo IS the closer.
 2. **Create + brand the account (3 min, you do this side)** — sign up on their
    behalf, set the account (name). Their hosted form link is live instantly.
 3. **Intake method (5 min)** — pick ONE to start:
-   - Foster & Keys agents → WordPress webhook (built) or the shared Gmail.
+   - Internal agents → WordPress webhook (built) or the shared Gmail.
    - External managers → the hosted form link (`/in/<slug>`) or a Google Form
      wired to the webhook. Email capture is optional.
 4. **Inventory (10 min)** — upload their units:

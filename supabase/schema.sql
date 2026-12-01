@@ -1,5 +1,5 @@
 -- ============================================================
--- Foster & Keys — Supabase Schema
+-- Realate — Supabase Schema
 -- Run this in the Supabase SQL Editor to create all tables.
 -- ============================================================
 

@@ -15,15 +15,15 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Foster & Keys — Lead intelligence for property managers",
+  title: "Realate — Lead intelligence for property managers",
   description:
-    "Every lead, scored, matched and followed up — automatically. Send clients one link; Foster & Keys handles first reply, property matching, tours and applications.",
+    "Every lead, scored, matched and followed up — automatically. Send clients one link; Realate handles first reply, property matching, tours and applications.",
 };
 
 export default function RootLayout({ children }) {
   const themeScript = `(() => {
     try {
-      const saved = localStorage.getItem('fk-theme');
+      const saved = localStorage.getItem('realate-theme');
       const theme = saved === 'light' || saved === 'dark'
         ? saved
         : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

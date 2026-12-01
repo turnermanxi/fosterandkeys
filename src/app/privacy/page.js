@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Privacy Policy — Foster & Keys by Kinexis",
+  title: "Privacy Policy — Realate by Kinexis",
 };
 
 const SECTION = { marginBottom: 26 };

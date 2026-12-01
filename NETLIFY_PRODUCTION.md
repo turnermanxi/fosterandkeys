@@ -1,6 +1,6 @@
 # Netlify Production Deployment & Checklist
 
-Everything needed to run Foster & Keys in production on Netlify. The repo is
+Everything needed to run Realate in production on Netlify. The repo is
 already wired up (`netlify/` scheduled functions + `netlify.toml` + the Next.js
 plugin) — this doc is the manual checklist to actually go live and stay healthy.
 
@@ -27,7 +27,7 @@ scoring, and property sync will silently misbehave:
 | `GMAIL_USER` | Outbound SMTP (nodemailer) + legacy inbound IMAP | mailer, check-email |
 | `GMAIL_APP_PASSWORD` | Google App Password for the above | mailer, check-email |
 | `WEBHOOK_SECRET` | Guards cron + webhook endpoints | check-email, wpform, forms webhook |
-| `NEXT_PUBLIC_BASE_URL` | **The production domain, e.g. `https://app.fosterandkeys.com`** — drives every hosted form link and email button | lead-forms, auth emails |
+| `NEXT_PUBLIC_BASE_URL` | **The production domain, e.g. `https://app.realate.com`** — drives every hosted form link and email button | lead-forms, auth emails |
 | `LEAD_NOTIFICATION_EMAIL` | Who gets "new lead" emails | lead processing/mailer |
 | `DEFAULT_ACCOUNT_ID` | Legacy fallback for WPForms webhook + shared mailbox | wpform, check-email |
 

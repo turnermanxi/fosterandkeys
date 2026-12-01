@@ -53,7 +53,7 @@ export default function LoginPage() {
             marginBottom: 4,
           }}
         >
-          Foster &amp; Keys
+          Realate
         </h1>
         <p
           className="text-muted"
@@ -83,7 +83,7 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               autoComplete="email"
-              placeholder="lorenzo@fosterandkeys.com"
+              placeholder="you@realate.com"
               style={{
                 width: "100%",
                 padding: "10px 14px",

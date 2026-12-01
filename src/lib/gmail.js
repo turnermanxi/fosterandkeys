@@ -8,7 +8,7 @@ import { simpleParser } from "mailparser";
  * Requires a Gmail App Password (not your regular password):
  *   1. Enable 2-Step Verification on your Google Account
  *   2. Go to https://myaccount.google.com/apppasswords
- *   3. Generate a password for "Mail" → "Other (Foster & Keys)"
+ *   3. Generate a password for "Mail" → "Other (Realate)"
  *   4. Use that 16-char password as GMAIL_APP_PASSWORD in .env.local
  *
  * @param {object}  opts

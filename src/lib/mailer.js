@@ -24,7 +24,7 @@ function getTransport() {
 export async function sendAuthEmail({ to, subject, text, html }) {
   const transport = getTransport();
   await transport.sendMail({
-    from: `"Foster & Keys" <${process.env.GMAIL_USER}>`,
+    from: `"Realate" <${process.env.GMAIL_USER}>`,
     to,
     subject,
     text,
@@ -51,10 +51,10 @@ export async function sendIntakeAutoReply({
   const firstName = clientName?.split?.(" ")[0] || "there";
 
   await transport.sendMail({
-    from: `"Foster & Keys" <${process.env.GMAIL_USER}>`,
+    from: `"Realate" <${process.env.GMAIL_USER}>`,
     to,
     subject: "We got your request!",
-    text: `Hi ${firstName},\n\nWe received your request and we're already matching you to available properties and units. Expect a personal reply from ${agentName} shortly.\n\nThanks,\n${agentName}\nFoster & Keys`,
+    text: `Hi ${firstName},\n\nWe received your request and we're already matching you to available properties and units. Expect a personal reply from ${agentName} shortly.\n\nThanks,\n${agentName}\nRealate`,
     html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#1e1e1e;">
   <h2 style="color:#1a3c5e;">We got your request, ${firstName}!</h2>
   <p>Thanks for reaching out. We've received your criteria and we're already matching you to available properties and units.</p>
@@ -171,7 +171,7 @@ export async function sendResultsEmail({
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1e1e1e;line-height:1.6;max-width:600px;margin:0 auto;padding:20px;">
   
   <div style="text-align:center;padding:24px 0 16px;">
-    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Foster &amp; Keys</h1>
+    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Realate</h1>
     <p style="color:#6b7280;font-size:14px;margin:4px 0 0;">Your Apartment Matches Are Ready</p>
   </div>
 
@@ -203,7 +203,7 @@ export async function sendResultsEmail({
 
   <p style="font-size:15px;margin-bottom:4px;">Best regards,</p>
   <p style="font-size:15px;font-weight:600;color:#1a3c5e;margin:0;">${agentName}</p>
-  <p style="font-size:13px;color:#6b7280;margin:2px 0 0;">Foster &amp; Keys Real Estate</p>
+  <p style="font-size:13px;color:#6b7280;margin:2px 0 0;">Realate</p>
 
 </body>
 </html>`;
@@ -229,12 +229,12 @@ ${aiSummary ? aiSummary + "\n\n" : ""}${
 
 Best regards,
 ${agentName}
-Foster & Keys Real Estate`;
+Realate`;
 
   await transport.sendMail({
-    from: `"${agentName} — Foster & Keys" <${process.env.GMAIL_USER}>`,
+    from: `"${agentName} — Realate" <${process.env.GMAIL_USER}>`,
     to,
-    subject: `Your Apartment Matches Are Ready — Foster & Keys`,
+    subject: `Your Apartment Matches Are Ready — Realate`,
     text,
     html,
   });
@@ -328,7 +328,7 @@ export async function sendTourConfirmationEmail({
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1e1e1e;line-height:1.6;max-width:600px;margin:0 auto;padding:20px;">
   
   <div style="text-align:center;padding:24px 0 16px;">
-    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Foster &amp; Keys</h1>
+    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Realate</h1>
     <p style="color:#6b7280;font-size:14px;margin:4px 0 0;">Your Tours Are Confirmed!</p>
   </div>
 
@@ -377,7 +377,7 @@ export async function sendTourConfirmationEmail({
 
   <p style="font-size:15px;margin-bottom:4px;">Best regards,</p>
   <p style="font-size:15px;font-weight:600;color:#1a3c5e;margin:0;">${agentName}</p>
-  <p style="font-size:13px;color:#6b7280;margin:2px 0 0;">Foster &amp; Keys Real Estate</p>
+  <p style="font-size:13px;color:#6b7280;margin:2px 0 0;">Realate</p>
 
 </body>
 </html>`;
@@ -419,7 +419,7 @@ ${confirmationUrl}
 
 Best regards,
 ${agentName}
-Foster & Keys Real Estate`;
+Realate`;
 
   // Create subject line with tour summary
   const subjectLine = hasPerPropertyDates 
@@ -427,7 +427,7 @@ Foster & Keys Real Estate`;
     : "Your Tours Are Confirmed!";
 
   await transport.sendMail({
-    from: `"${agentName} — Foster & Keys" <${process.env.GMAIL_USER}>`,
+    from: `"${agentName} — Realate" <${process.env.GMAIL_USER}>`,
     to,
     subject: subjectLine,
     text,
@@ -467,7 +467,7 @@ export async function sendApplicationReminderEmail({
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1e1e1e;line-height:1.6;max-width:600px;margin:0 auto;padding:20px;">
   
   <div style="text-align:center;padding:24px 0 16px;">
-    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Foster &amp; Keys</h1>
+    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Realate</h1>
     <p style="color:#6b7280;font-size:14px;margin:4px 0 0;">Next Steps for Your Application</p>
   </div>
 
@@ -519,7 +519,7 @@ export async function sendApplicationReminderEmail({
 
   <p style="font-size:15px;margin-bottom:4px;">Best regards,</p>
   <p style="font-size:15px;font-weight:600;color:#1a3c5e;margin:0;">${agentName}</p>
-  <p style="font-size:13px;color:#6b7280;margin:2px 0 0;">Foster &amp; Keys Real Estate</p>
+  <p style="font-size:13px;color:#6b7280;margin:2px 0 0;">Realate</p>
 
 </body>
 </html>`;
@@ -544,12 +544,12 @@ ${decisionUrl}
 
 Best regards,
 ${agentName}
-Foster & Keys Real Estate`;
+Realate`;
 
   await transport.sendMail({
-    from: `"${agentName} — Foster & Keys" <${process.env.GMAIL_USER}>`,
+    from: `"${agentName} — Realate" <${process.env.GMAIL_USER}>`,
     to,
-    subject: `Next Steps for Your Application — Foster & Keys`,
+    subject: `Next Steps for Your Application — Realate`,
     text,
     html,
   });
@@ -587,7 +587,7 @@ export async function sendPropertyEmail({
 </html>`;
 
   await transport.sendMail({
-    from: `"${agentName} — Foster & Keys" <${from}>`,
+    from: `"${agentName} — Realate" <${from}>`,
     to,
     subject,
     html: wrappedHtml,
@@ -626,7 +626,7 @@ export async function sendAgentNotificationEmail({
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1e1e1e;line-height:1.6;max-width:600px;margin:0 auto;padding:20px;">
   
   <div style="text-align:center;padding:24px 0 16px;">
-    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Foster &amp; Keys</h1>
+    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Realate</h1>
     <p style="color:#6b7280;font-size:14px;margin:4px 0 0;">New Lead Assignment</p>
   </div>
 
@@ -681,7 +681,7 @@ export async function sendAgentNotificationEmail({
 
   <p style="font-size:15px;margin-bottom:4px;">Best regards,</p>
   <p style="font-size:15px;font-weight:600;color:#1a3c5e;margin:0;">${fromAgent}</p>
-  <p style="font-size:13px;color:#6b7280;margin:2px 0 0;">Foster &amp; Keys Real Estate</p>
+  <p style="font-size:13px;color:#6b7280;margin:2px 0 0;">Realate</p>
 
 </body>
 </html>`;
@@ -701,12 +701,12 @@ ${lead.notes ? `Additional Notes:\n${lead.notes}\n\n` : ""}${lead.cx_feedback ? 
 
 Best regards,
 ${fromAgent}
-Foster & Keys Real Estate`;
+Realate`;
 
   await transport.sendMail({
-    from: `"${fromAgent} — Foster & Keys" <${process.env.GMAIL_USER}>`,
+    from: `"${fromAgent} — Realate" <${process.env.GMAIL_USER}>`,
     to,
-    subject: `Lead Forwarded: ${lead.name} — Foster & Keys`,
+    subject: `Lead Forwarded: ${lead.name} — Realate`,
     text,
     html,
   });
@@ -742,7 +742,7 @@ export async function sendLeadNotificationEmail({
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1e1e1e;line-height:1.6;max-width:600px;margin:0 auto;padding:20px;">
 
   <div style="text-align:center;padding:24px 0 16px;">
-    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Foster &amp; Keys</h1>
+    <h1 style="color:#1a3c5e;font-size:22px;margin:0;">Realate</h1>
     <p style="color:#6b7280;font-size:14px;margin:4px 0 0;">New Lead Submitted</p>
   </div>
 
@@ -784,7 +784,7 @@ export async function sendLeadNotificationEmail({
   <hr style="border:none;border-top:1px solid #e2e5ea;margin:24px 0;">
 
   <p style="font-size:13px;color:#6b7280;text-align:center;margin:0;">
-    This is an automated copy of a lead submitted through the Foster &amp; Keys intake form.
+    This is an automated copy of a lead submitted through the Realate intake form.
   </p>
 
 </body>
@@ -804,10 +804,10 @@ Move-in Timeline: ${lead.move_in_timeline || "-"}
 ${lead.notes ? `Notes:\n${lead.notes}\n\n` : ""}${dashboardUrl ? `Dashboard: ${dashboardUrl}\n` : ""}${
     resultsUrl ? `Client results: ${resultsUrl}\n` : ""
   }
-This is an automated copy of a lead submitted through the Foster & Keys intake form.`;
+This is an automated copy of a lead submitted through the Realate intake form.`;
 
   await transport.sendMail({
-    from: `"${agentName} — Foster & Keys" <${process.env.GMAIL_USER}>`,
+    from: `"${agentName} — Realate" <${process.env.GMAIL_USER}>`,
     to,
     subject: `${LEAD_NOTIFICATION_SUBJECT_PREFIX} New Lead: ${lead.full_name || "Unknown"}`,
     text,

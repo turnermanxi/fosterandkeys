@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   return {
-    title: "Your Apartment Matches — Foster & Keys",
+    title: "Your Apartment Matches — Realate",
   };
 }
 

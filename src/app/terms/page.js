@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Terms of Service — Foster & Keys by Kinexis",
+  title: "Terms of Service — Realate by Kinexis",
 };
 
 const SECTION = { marginBottom: 26 };
@@ -25,7 +25,7 @@ export default function TermsPage() {
         <div style={SECTION}>
           <h2 style={H2}>1. The service</h2>
           <p className="text-muted" style={{ fontSize: ".92rem" }}>
-            Foster &amp; Keys (the &ldquo;Service&rdquo;) is a lead intake,
+            Realate (the &ldquo;Service&rdquo;) is a lead intake,
             scoring, matching and management tool for property managers and real
             estate agents, operated by Kinexis (&ldquo;we&rdquo;,
             &ldquo;us&rdquo;). These terms govern your use of the Service.

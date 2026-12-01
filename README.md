@@ -1,4 +1,4 @@
-# Foster & Keys — Apartment Matching Automation System
+# Realate — Apartment Matching Automation System
 
 Real estate lead processing and apartment/unit matching automation powered by **OpenAI**.
 
@@ -22,7 +22,7 @@ Client Results Page
 
 # Overview
 
-The **Foster & Keys Apartment Matching System** was built to automate the manual workflow real estate agents typically perform when matching clients with available apartments.
+The **Realate Apartment Matching System** was built to automate the manual workflow real estate agents typically perform when matching clients with available apartments.
 
 Instead of manually reading intake emails and searching listings, this system:
 

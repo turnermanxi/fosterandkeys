@@ -104,8 +104,8 @@ ADD COLUMN organization_id UUID REFERENCES properties(id);
     logo_url: "...",
     primary_color: "#1a3c5e",
     secondary_color: "#10b981",
-    company_name: "Foster & Keys",
-    website: "fosterandkeys.com",
+    company_name: "Realate",
+    website: "realate.com",
     phone: "...",
     address: "..."
   }

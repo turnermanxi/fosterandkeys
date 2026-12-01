@@ -55,8 +55,8 @@ export default function Home() {
       <nav className={landing.nav} aria-label="Primary">
         <div className={landing.navInner}>
           <a href="#top" className={landing.brand}>
-            <span className={landing.brandMark}>FK</span>
-            <span className={landing.brandName}>Foster &amp; Keys</span>
+            <span className={landing.brandMark}>R</span>
+            <span className={landing.brandName}>Realate</span>
           </a>
           <div className={landing.navLinks}>
             <a href="#features">Features</a>
@@ -89,7 +89,7 @@ export default function Home() {
                 <em>automatically.</em>
               </h1>
               <p className={landing.heroSub}>
-                Send clients one link. Foster &amp; Keys turns every response into
+                Send clients one link. Realate turns every response into
                 a scored, property-matched lead and runs the whole pipeline —
                 first reply to signed lease.
               </p>
@@ -151,7 +151,7 @@ export default function Home() {
                   </div>
                   <div className={landing.matchRow}>
                     <span className={landing.matchInfo}>
-                      <span className={landing.matchName}>Foster Lofts</span>
+                      <span className={landing.matchName}>Alder Lofts</span>
                       <span className={landing.matchUnit}>2 bed · 950 sqft</span>
                     </span>
                     <span className={landing.matchScore}>88</span>
@@ -170,7 +170,7 @@ export default function Home() {
                   </span>
                   <span className={landing.autoBadge}>
                     <IconBolt size={15} sw={1.8} />
-                    Scored by FK
+                    Scored by Realate
                   </span>
                 </div>
               </div>
@@ -368,8 +368,8 @@ export default function Home() {
           <div className={landing.footerGrid}>
             <div>
               <a href="#top" className={landing.footerBrand}>
-                <span className={landing.brandMark}>FK</span>
-                <span className={landing.brandName}>Foster &amp; Keys</span>
+                <span className={landing.brandMark}>R</span>
+                <span className={landing.brandName}>Realate</span>
               </a>
               <p className={landing.footerTagline}>
                 Lead intelligence for property managers — every inquiry scored,
@@ -398,7 +398,7 @@ export default function Home() {
             <span>© {YEAR} Kinexis · All rights reserved.</span>
             <span className={landing.footerMade}>
               <IconShield size={14} sw={1.8} /> Handcrafted by Kinexis for
-              Foster &amp; Keys
+              Realate
             </span>
           </div>
         </div>

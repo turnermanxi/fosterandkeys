@@ -42,11 +42,11 @@ export async function POST(request) {
       try {
         await sendAuthEmail({
           to: email,
-          subject: "Reset your Foster & Keys password",
+          subject: "Reset your Realate password",
           text: `Click this link to reset your password:\n\n${actionLink}\n\nIf you didn't request this, you can safely ignore this email.`,
           html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#1e1e1e;">
   <h2 style="color:#1a3c5e;">Reset your password</h2>
-  <p>We received a request to reset your Foster &amp; Keys password. Click the button below to choose a new one. The link expires in 30 minutes.</p>
+  <p>We received a request to reset your Realate password. Click the button below to choose a new one. The link expires in 30 minutes.</p>
   <p style="margin:24px 0;">
     <a href="${actionLink}" style="display:inline-block;background:#1a3c5e;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;">Reset password</a>
   </p>

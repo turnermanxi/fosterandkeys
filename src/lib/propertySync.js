@@ -41,7 +41,7 @@ async function fetchPropertyHTML(url, timeoutMs = 30000) {
     const response = await fetch(url, {
       method: 'GET',
       headers: {
-        'User-Agent': 'Foster-and-Keys-Property-Sync/1.0',
+        'User-Agent': 'Realate-Property-Sync/1.0',
         Accept: 'text/html',
       },
       signal: controller.signal,

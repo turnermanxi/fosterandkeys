@@ -1,5 +1,5 @@
 {
-  "name": "fosterandkeys",
+  "name": "realate",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -18,7 +18,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "Foster & Keys – Real Estate Lead Scoring & Matching System",
+  "description": "Realate – Real Estate Lead Scoring & Matching System",
   "dependencies": {
     "@supabase/ssr": "^0.9.0",
     "@supabase/supabase-js": "^2.98.0",

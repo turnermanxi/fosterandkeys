@@ -526,5 +526,5 @@ A: Yes! Set `sync_enabled = false` in config
 
 ---
 
-*Built with ❤️ for Foster & Keys*
+*Built with ❤️ for Realate*
 *Fully Backend-Controlled • Deterministic • Auditable • Scalable*

@@ -240,7 +240,7 @@ export async function POST(request) {
       subject,
       html: emailHtml,
       from: account?.email || process.env.GMAIL_USER,
-      agentName: account?.name || "Foster & Keys",
+      agentName: account?.name || "Realate",
     });
 
     // Record the send in property_sends for each property

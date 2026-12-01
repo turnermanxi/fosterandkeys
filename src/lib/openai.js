@@ -13,7 +13,7 @@ export function getOpenAI() {
 // 1.  Parse a raw email body into structured lead JSON
 // ----------------------------------------------------------------
 
-const PARSE_SYSTEM_PROMPT = `You are a data extraction assistant for a real estate company called Foster & Keys.
+const PARSE_SYSTEM_PROMPT = `You are a data extraction assistant for a real estate platform called Realate.
 
 You will receive the raw text of an email that contains a client's apartment search criteria (submitted via a form, forwarded by an agent, or written freeform).
 
@@ -67,7 +67,7 @@ export async function parseEmailToLead(emailBody) {
 // 2.  Generate a friendly summary of why units matched a lead
 // ----------------------------------------------------------------
 
-const SUMMARY_SYSTEM_PROMPT = `You are a helpful real estate assistant writing on behalf of Lorenzo Foster at Foster & Keys.
+const SUMMARY_SYSTEM_PROMPT = `You are a helpful real estate assistant writing on behalf of Lorenzo Foster at Realate.
 
 Given a client's search criteria and a list of matched apartment units with scores, write a short, warm, professional summary (4–6 sentences) explaining:
 - What the client is looking for
@@ -76,7 +76,7 @@ Given a client's search criteria and a list of matched apartment units with scor
 - **IMPORTANT: Remind the client to visit the links for each property to verify current pricing, as rental rates and availability can change frequently.**
 - Encourage them to reach out to Lorenzo with questions
 
-Keep it concise, friendly, and avoid jargon. Use the client's first name. Sign off naturally referencing Lorenzo / Foster & Keys.`;
+Keep it concise, friendly, and avoid jargon. Use the client's first name. Sign off naturally referencing Lorenzo / Realate.`;
 
 /**
  * Honest fallback used when a search yields no qualifying matches.

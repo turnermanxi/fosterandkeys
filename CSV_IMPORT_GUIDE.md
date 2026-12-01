@@ -1,6 +1,6 @@
 # CSV Import Guide for Properties
 
-This guide explains how to import properties into the Foster & Keys dashboard from a CSV (Comma-Separated Values) file.
+This guide explains how to import properties into the Realate dashboard from a CSV (Comma-Separated Values) file.
 
 ## Quick Start
 

@@ -1,7 +1,7 @@
-# AGENTS.md — Foster & Keys
+# AGENTS.md — Realate
 
 ## Project Overview
-Foster & Keys is a real estate lead scoring, matching, and management SaaS application for Foster & Keys property management. It ingests leads from WordPress form webhooks and email (Gmail IMAP), scores them with OpenAI, matches them to available properties/units, and handles communication (scheduling tours, sending applications, follow-ups).
+Realate is a real estate lead scoring, matching, and management SaaS application for property managers and real estate agents. It ingests leads from WordPress form webhooks and email (Gmail IMAP), scores them with OpenAI, matches them to available properties/units, and handles communication (scheduling tours, sending applications, follow-ups).
 
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router, `src/` directory)

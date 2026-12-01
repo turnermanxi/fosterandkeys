@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
     .maybeSingle();
 
   const title = form?.name || "Lead Intake";
-  return { title: `${title} — Foster & Keys` };
+  return { title: `${title} — Realate` };
 }
 
 export default async function IntakePage({ params }) {
@@ -71,7 +71,7 @@ export default async function IntakePage({ params }) {
         className="text-muted"
         style={{ textAlign: "center", fontSize: ".78rem", marginTop: 16 }}
       >
-        Powered by Foster &amp; Keys
+        Powered by Realate
       </p>
     </div>
   );

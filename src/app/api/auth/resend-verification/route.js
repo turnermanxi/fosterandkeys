@@ -43,16 +43,16 @@ export async function POST(request) {
       try {
         await sendAuthEmail({
           to: email,
-          subject: "Confirm your Foster & Keys account",
-          text: `Click this link to confirm your account:\n\n${actionLink}\n\nIf you didn't create a Foster & Keys account, you can safely ignore this email.`,
+          subject: "Confirm your Realate account",
+          text: `Click this link to confirm your account:\n\n${actionLink}\n\nIf you didn't create a Realate account, you can safely ignore this email.`,
           html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#1e1e1e;">
   <h2 style="color:#1a3c5e;">Confirm your account</h2>
-  <p>You're one click away from activating your Foster &amp; Keys dashboard.</p>
+  <p>You're one click away from activating your Realate dashboard.</p>
   <p style="margin:24px 0;">
     <a href="${actionLink}" style="display:inline-block;background:#1a3c5e;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;">Confirm email</a>
   </p>
   <p style="font-size:13px;color:#666;">If the button doesn't work, copy this link into your browser:<br><a href="${actionLink}" style="word-break:break-all;">${actionLink}</a></p>
-  <p style="font-size:13px;color:#666;">If you didn't create a Foster &amp; Keys account, you can safely ignore this email.</p>
+  <p style="font-size:13px;color:#666;">If you didn't create a Realate account, you can safely ignore this email.</p>
 </div>`,
         });
       } catch (mailErr) {
